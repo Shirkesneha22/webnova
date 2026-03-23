@@ -1,0 +1,206 @@
+.ai-agents {
+  padding: 100px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.ai-agents__card {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  padding: 80px;
+  align-items: center;
+  border-radius: 40px;
+  background: rgba(10, 15, 30, 0.4) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Badge */
+.ai-agents__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, rgba(0, 245, 212, 0.1), rgba(28, 167, 236, 0.1));
+  padding: 8px 16px;
+  border-radius: 100px;
+  border: 1px solid rgba(0, 245, 212, 0.2);
+  margin-bottom: 24px;
+}
+
+.ai-agents__badge span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--secondary);
+}
+
+.badge-icon {
+  color: var(--secondary);
+  animation: pulse 2s infinite;
+}
+
+/* Title & Description */
+.ai-agents__title {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.ai-agents__description {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 500px;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+/* Features */
+.ai-agents__features {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.ai-feature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.ai-feature__icon {
+  color: var(--primary);
+  font-size: 1.2rem;
+}
+
+/* Visual - Animated AI Orb */
+.ai-agents__visual {
+  position: relative;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-orb {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  z-index: 2;
+}
+
+.ai-orb__inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, var(--secondary) 0%, transparent 70%);
+  border-radius: 50%;
+  opacity: 0.6;
+  filter: blur(20px);
+  animation: orbPulse 4s ease-in-out infinite;
+}
+
+.ai-orb__ring {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  right: -20px;
+  bottom: -20px;
+  border: 2px solid rgba(28, 167, 236, 0.2);
+  border-radius: 50%;
+  animation: rotate 10s linear infinite;
+}
+
+.ai-orb__ring--1 {
+  animation-duration: 8s;
+  border-left-color: var(--secondary);
+  border-right-color: var(--primary);
+}
+
+.ai-orb__ring--2 {
+  top: -40px;
+  left: -40px;
+  right: -40px;
+  bottom: -40px;
+  animation-direction: reverse;
+  animation-duration: 12s;
+  border-top-color: var(--secondary);
+  border-bottom-color: var(--primary);
+}
+
+.ai-glow {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+}
+
+.ai-glow--1 {
+  background: var(--primary);
+  top: -50px;
+  right: -50px;
+}
+
+.ai-glow--2 {
+  background: var(--secondary);
+  bottom: -50px;
+  left: -50px;
+}
+
+/* Animations */
+@keyframes orbPulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.2); opacity: 0.8; }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .ai-agents__card {
+    grid-template-columns: 1fr;
+    padding: 60px 40px;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .ai-agents__description {
+    margin: 0 auto 32px;
+  }
+
+  .ai-agents__features {
+    justify-content: center;
+  }
+
+  .ai-agents__visual {
+    height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ai-agents__card {
+    padding: 40px 20px;
+  }
+  
+  .ai-agents__title {
+    font-size: 2rem;
+  }
+}

@@ -1,0 +1,92 @@
+/* ============================================
+   WebNova Solutions — Design Tokens
+   ============================================ */
+
+:root {
+  /* ---- Primary Palette ---- */
+  --color-primary: #0B2545;
+  --color-primary-light: #0f3060;
+  --color-primary-dark: #071a33;
+  --color-secondary: #1CA7EC;
+  --color-accent: #00F5D4;
+  --color-accent-dim: rgba(0, 245, 212, 0.15);
+
+  /* ---- Neutrals ---- */
+  --color-bg: #050d1a;
+  --color-bg-alt: #0a1628;
+  --color-surface: rgba(11, 37, 69, 0.55);
+  --color-surface-hover: rgba(28, 167, 236, 0.12);
+  --color-text: #e8edf5;
+  --color-text-muted: #8899b0;
+  --color-text-dim: #5a6e85;
+  --color-border: rgba(28, 167, 236, 0.18);
+  --color-border-glow: rgba(0, 245, 212, 0.35);
+
+  /* ---- Gradients ---- */
+  --gradient-hero: linear-gradient(135deg, #0B2545 0%, #0a1f3d 40%, #071a33 100%);
+  --gradient-accent: linear-gradient(135deg, #1CA7EC, #00F5D4);
+  --gradient-card: linear-gradient(180deg, rgba(11, 37, 69, 0.6) 0%, rgba(5, 13, 26, 0.8) 100%);
+  --gradient-glow: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(0, 245, 212, 0.06), transparent 40%);
+
+  /* ---- Typography ---- */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-heading: 'Outfit', var(--font-primary);
+  --font-mono: 'Fira Code', 'JetBrains Mono', monospace;
+
+  --fs-xs: clamp(0.7rem, 0.8vw, 0.8rem);
+  --fs-sm: clamp(0.85rem, 0.9vw, 0.95rem);
+  --fs-base: clamp(1rem, 1vw, 1.1rem);
+  --fs-md: clamp(1.15rem, 1.2vw, 1.3rem);
+  --fs-lg: clamp(1.5rem, 2vw, 2rem);
+  --fs-xl: clamp(2rem, 3vw, 3rem);
+  --fs-2xl: clamp(2.5rem, 4vw, 4rem);
+  --fs-3xl: clamp(3rem, 5.5vw, 5.5rem);
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  /* ---- Spacing ---- */
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --space-section: clamp(5rem, 10vh, 8rem);
+
+  /* ---- Border & Radius ---- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  /* ---- Shadows ---- */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 0 20px rgba(0, 245, 212, 0.2), 0 0 60px rgba(28, 167, 236, 0.1);
+  --shadow-glow-strong: 0 0 30px rgba(0, 245, 212, 0.35), 0 0 80px rgba(28, 167, 236, 0.15);
+
+  /* ---- Transitions ---- */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---- Z-Index ---- */
+  --z-behind: -1;
+  --z-base: 1;
+  --z-overlay: 10;
+  --z-navbar: 100;
+  --z-modal: 1000;
+  --z-cursor: 9999;
+
+  /* ---- Layout ---- */
+  --max-width: 1280px;
+  --navbar-height: 72px;
+}

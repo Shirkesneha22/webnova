@@ -1,0 +1,117 @@
+/* ============================================
+   Testimonials Styles
+   ============================================ */
+
+.testimonials {
+  background: var(--color-bg-alt);
+}
+
+.testimonials__slider {
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---- Card ---- */
+.testimonial-card {
+  padding: 2.5rem;
+  text-align: center;
+  width: 100%;
+}
+
+/* Stars */
+.testimonial-card__stars {
+  display: flex;
+  justify-content: center;
+  gap: 0.3rem;
+  margin-bottom: 1.5rem;
+}
+
+.testimonial-card__star {
+  color: #F59E0B;
+  font-size: 1.3rem;
+  fill: #F59E0B;
+}
+
+/* Content */
+.testimonial-card__content {
+  font-size: var(--fs-md);
+  color: var(--color-text);
+  line-height: 1.7;
+  font-style: italic;
+  margin-bottom: 2rem;
+}
+
+/* Author */
+.testimonial-card__author {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.testimonial-card__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--gradient-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-sm);
+  color: var(--color-primary-dark);
+}
+
+.testimonial-card__name {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+}
+
+.testimonial-card__role {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+/* Dots */
+.testimonials__dots {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.testimonials__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: var(--color-text-dim);
+  transition: var(--transition-base);
+  cursor: pointer;
+  padding: 0;
+}
+
+.testimonials__dot.active {
+  background: var(--color-accent);
+  box-shadow: 0 0 10px rgba(0, 245, 212, 0.4);
+  transform: scale(1.2);
+}
+
+.testimonials__dot:hover {
+  background: var(--color-secondary);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .testimonial-card {
+    padding: 1.5rem;
+  }
+
+  .testimonial-card__content {
+    font-size: var(--fs-sm);
+  }
+}

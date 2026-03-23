@@ -1,0 +1,245 @@
+/* ============================================
+   Hero Styles
+   ============================================ */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--gradient-hero);
+}
+
+/* Canvas sits behind everything */
+.hero__particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Subtle gradient overlay for depth — keep it light so content stays visible */
+.hero__gradient-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(28, 167, 236, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(0, 245, 212, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 100%, rgba(5, 13, 26, 0.25) 0%, transparent 50%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ---- Floating Glowing Shapes ---- */
+.hero__shapes {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero__shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.4;
+}
+
+.hero__shape--1 {
+  width: 350px;
+  height: 350px;
+  background: rgba(28, 167, 236, 0.15);
+  top: 10%;
+  left: -5%;
+  animation: floatSlow 12s ease-in-out infinite;
+}
+
+.hero__shape--2 {
+  width: 250px;
+  height: 250px;
+  background: rgba(0, 245, 212, 0.12);
+  top: 60%;
+  right: -3%;
+  animation: floatSlow 15s ease-in-out infinite reverse;
+}
+
+.hero__shape--3 {
+  width: 180px;
+  height: 180px;
+  background: rgba(28, 167, 236, 0.1);
+  bottom: 15%;
+  left: 25%;
+  animation: float 10s ease-in-out infinite;
+}
+
+.hero__shape--4 {
+  width: 120px;
+  height: 120px;
+  background: rgba(0, 245, 212, 0.1);
+  top: 20%;
+  right: 20%;
+  animation: float 8s ease-in-out infinite 1s;
+}
+
+.hero__shape--5 {
+  width: 200px;
+  height: 200px;
+  background: rgba(28, 167, 236, 0.08);
+  top: 45%;
+  left: 50%;
+  animation: floatSlow 18s ease-in-out infinite 2s;
+}
+
+/* ---- Content ---- */
+.hero__content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Star-burst logo */
+.hero__logo-star {
+  font-size: 3.5rem;
+  color: var(--color-accent);
+  animation: glowText 3s ease-in-out infinite;
+  margin-bottom: 0.5rem;
+}
+
+/* Title */
+.hero__title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-extrabold);
+  line-height: 1.1;
+  letter-spacing: -1px;
+  max-width: 800px;
+  color: #ffffff;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+}
+
+.hero__title-gradient {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Typing area */
+.hero__typing-wrapper {
+  min-height: 2rem;
+  margin-bottom: 3rem;
+}
+
+.hero__typing {
+  font-size: var(--fs-md);
+  color: #c0d0e0;
+  font-weight: var(--fw-medium);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.3);
+}
+
+.hero__cursor {
+  color: var(--color-accent);
+  animation: blink 0.8s steps(1) infinite;
+  font-weight: var(--fw-regular);
+}
+
+/* CTA group */
+.hero__cta-group {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.hero__cta {
+  font-size: var(--fs-sm);
+  padding: 0.95rem 2.2rem;
+}
+
+.hero__cta-arrow {
+  transition: transform 0.3s ease;
+}
+
+.btn-primary:hover .hero__cta-arrow {
+  transform: translateX(4px);
+}
+
+/* Scroll indicator */
+.hero__scroll-indicator {
+  position: absolute;
+  bottom: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  padding-top: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+.hero__scroll-mouse {
+  width: 24px;
+  height: 38px;
+  border: 2px solid var(--color-text-muted);
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+}
+
+.hero__scroll-dot {
+  width: 4px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  animation: slideUp 1.5s ease-in-out infinite;
+}
+
+.hero__scroll-text {
+  font-size: var(--fs-xs);
+  color: var(--color-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .hero__title {
+    font-size: var(--fs-2xl);
+  }
+
+  .hero__shape--1,
+  .hero__shape--5 {
+    display: none;
+  }
+
+  .hero__scroll-indicator {
+    bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__title {
+    font-size: var(--fs-xl);
+  }
+
+  .hero__cta-group {
+    flex-direction: column;
+    width: 100%;
+    padding: 0 1rem;
+  }
+
+  .hero__cta {
+    width: 100%;
+    justify-content: center;
+  }
+}

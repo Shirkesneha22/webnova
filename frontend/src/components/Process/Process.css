@@ -1,0 +1,113 @@
+/* ============================================
+   Process Styles
+   ============================================ */
+
+.process {
+  background: var(--color-bg);
+}
+
+.process__steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  position: relative;
+}
+
+.process__step {
+  position: relative;
+  text-align: center;
+  padding: 2rem 1.5rem;
+}
+
+/* Step number */
+.process__step-number {
+  font-family: var(--font-heading);
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-extrabold);
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 0.15;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Icon container */
+.process__step-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  color: var(--color-accent);
+  font-size: 1.7rem;
+  margin: 1.5rem auto 1.25rem;
+  transition: var(--transition-base);
+  position: relative;
+  z-index: 2;
+}
+
+.process__step:hover .process__step-icon {
+  background: var(--color-accent-dim);
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-glow);
+  transform: scale(1.1);
+}
+
+/* Connecting line between steps */
+.process__connector {
+  position: absolute;
+  top: calc(1.5rem + 36px + 1.25rem);
+  left: calc(50% + 36px + 8px);
+  width: calc(100% - 72px - 16px);
+  height: 2px;
+  z-index: 1;
+}
+
+.process__connector-line {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-secondary));
+  opacity: 0.3;
+  border-radius: 2px;
+}
+
+/* Title & desc */
+.process__step-title {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  margin-bottom: 0.5rem;
+}
+
+.process__step-desc {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  max-width: 220px;
+  margin: 0 auto;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .process__steps {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .process__connector {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .process__steps {
+    grid-template-columns: 1fr;
+  }
+}
